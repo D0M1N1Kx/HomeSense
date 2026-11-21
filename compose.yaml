@@ -1,0 +1,7 @@
+﻿services:
+  homesense:
+    image: homesense
+    build:
+      context: .
+      dockerfile: Dockerfile
+
