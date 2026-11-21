@@ -6,5 +6,5 @@ namespace HomeSense.Modules.Device;
 public interface IDeviceService
 {
     Task<DeviceInitResponse> InitAsync(DeviceInitRequest req);
-    Task AddAsync();
+    Task AddAsync(AddDeviceRequest req);
 }

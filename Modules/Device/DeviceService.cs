@@ -30,7 +30,7 @@ public class DeviceService : IDeviceService
         };
     }
 
-    public Task AddAsync()
+    public Task AddAsync(AddDeviceRequest req)
     {
         throw new NotImplementedException();
     }
