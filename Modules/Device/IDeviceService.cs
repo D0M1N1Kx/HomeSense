@@ -7,4 +7,5 @@ public interface IDeviceService
 {
     Task<DeviceInitResponse> InitAsync(DeviceInitRequest req);
     Task AddAsync(AddDeviceRequest req);
+    Task<List<Entities.Device>> GetEnabledDevicesAsync();
 }
