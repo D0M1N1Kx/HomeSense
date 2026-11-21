@@ -1,6 +1,6 @@
 namespace HomeSense.Modules.Device;
 
-public class DeviceService
+public class DeviceService : IDeviceService
 {
     
 }
