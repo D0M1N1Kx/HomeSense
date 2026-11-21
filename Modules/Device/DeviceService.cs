@@ -49,8 +49,12 @@ public class DeviceService : IDeviceService
         await _db.SaveChangesAsync();
     }
 
-    public Task<List<Entities.Device>> GetEnabledDevicesAsync()
+    public async Task<List<Entities.Device>> GetEnabledDevicesAsync()
     {
-        throw new NotImplementedException();
+        var devices = await _db.Devices
+            .Where(d => d.IsEnabled)
+            .ToListAsync();
+
+        return devices;
     }
 }

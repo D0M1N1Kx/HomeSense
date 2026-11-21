@@ -6,7 +6,7 @@ public static class DeviceEndpoints
 {
     public static void MapDeviceEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("device").WithTags("Device");
+        var group = app.MapGroup("devices").WithTags("Device");
 
         group.MapPost("/init", async (DeviceInitRequest req, IDeviceService service) =>
         {
@@ -27,6 +27,17 @@ public static class DeviceEndpoints
             {
                 success = true
             });
+        });
+
+        group.MapGet("/all", async (IDeviceService service) =>
+        {
+            var devices = service.GetEnabledDevicesAsync();
+
+            return new
+            {
+                success = true,
+                devices
+            };
         });
     }
 }
