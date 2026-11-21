@@ -36,7 +36,7 @@ public static class DeviceEndpoints
             return new
             {
                 success = true,
-                devices
+                devices = devices.Result
             };
         });
     }
