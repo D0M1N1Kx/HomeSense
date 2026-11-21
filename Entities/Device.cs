@@ -9,4 +9,6 @@ public class Device
     public int ReadingIntervalSec { get; set; } = 30;
     public bool IsEnabled { get; set; } = true;
     public DateTime? LastSeenUtc { get; set; }
+
+    public ICollection<TelemetryReading> Readings { get; set; } = [];
 }
