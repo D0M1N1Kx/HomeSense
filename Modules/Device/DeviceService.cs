@@ -1,3 +1,4 @@
+using System.Data;
 using HomeSense.Data;
 using HomeSense.Modules.Device.Requests;
 using HomeSense.Modules.Device.Responses;
@@ -18,7 +19,7 @@ public class DeviceService : IDeviceService
     {
         var device = await _db.Devices
             .FirstOrDefaultAsync(d => d.MacAddress == req.MacAddress && d.IsEnabled)
-            ?? throw new KeyNotFoundException();
+            ?? throw new KeyNotFoundException("Device not found with this MAC address.");
         
         device.LastSeenUtc = DateTime.UtcNow;
         await _db.SaveChangesAsync();
@@ -30,8 +31,21 @@ public class DeviceService : IDeviceService
         };
     }
 
-    public Task AddAsync(AddDeviceRequest req)
+    public async Task AddAsync(AddDeviceRequest req)
     {
-        throw new NotImplementedException();
+        var exists = await _db.Devices.AnyAsync(d => d.MacAddress == req.MacAddress);
+        if (exists)
+            throw new DuplicateNameException("Device already exists with this MAC address.");
+
+        var device = new Entities.Device
+        {
+            MacAddress = req.MacAddress,
+            RoomName = req.RoomName,
+            ReadingIntervalSec = req.ReadingIntervalSec,
+            LastSeenUtc = DateTime.UtcNow
+        };
+        
+        await _db.Devices.AddAsync(device);
+        await _db.SaveChangesAsync();
     }
 }

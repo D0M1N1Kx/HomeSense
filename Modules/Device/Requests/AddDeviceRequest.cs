@@ -9,8 +9,9 @@ public class AddDeviceRequest
     public string MacAddress { get; set; } = string.Empty;
     
     [Required]
+    [MaxLength(64, ErrorMessage = "RoomName cannot be longer than 64 characters.")]
     public string RoomName { get; set; } = string.Empty;
 
-    [Required] 
+    [Required]
     public int ReadingIntervalSec { get; set; }
 }
