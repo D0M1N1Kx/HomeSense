@@ -1,4 +1,5 @@
 using HomeSense.Data;
+using HomeSense.Modules.Device;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -6,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IDeviceService, DeviceService>();
 
 builder.Services.AddOpenApi();
 
@@ -25,5 +28,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.MapDeviceEndpoints();
 
 app.Run();
