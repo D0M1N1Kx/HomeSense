@@ -32,4 +32,9 @@ public class TelemetryService : ITelemetryService
         await _db.TelemetryReadings.AddAsync(telemetry);
         await _db.SaveChangesAsync();
     }
+
+    public async Task<List<TelemetryReading>> GetTelemetryReadingsAsync()
+    {
+        return await _db.TelemetryReadings.ToListAsync();
+    }
 }

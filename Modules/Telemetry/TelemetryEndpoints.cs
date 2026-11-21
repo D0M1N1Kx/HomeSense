@@ -17,5 +17,16 @@ public static class TelemetryEndpoints
                 success = true
             });
         });
+
+        group.MapGet("", async (ITelemetryService service) =>
+        {
+            var telemetries = await service.GetTelemetryReadingsAsync();
+
+            return Results.Ok(new
+            {
+                success = true,
+                telemetries
+            });
+        });
     }
 }
